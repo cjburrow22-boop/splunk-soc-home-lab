@@ -1,0 +1,4 @@
+index=main host="soc-lab-sim" sourcetype=csv (event_id=4624 OR event_id=4625)
+| eval failed=if(tostring(event_id)="4625",1,0), successful=if(tostring(event_id)="4624",1,0)
+| stats sum(failed) as Failed sum(successful) as Successful by source_ip
+| sort - Failed

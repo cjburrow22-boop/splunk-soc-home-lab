@@ -1,0 +1,3 @@
+index=main host="soc-lab-sim" sourcetype=csv
+| stats count by event_id
+| sort event_id

@@ -1,0 +1,3 @@
+index=main host="soc-lab-sim" sourcetype=csv account="svc_backup"
+| table _time hostname event_id account source_ip details
+| sort 0 _time

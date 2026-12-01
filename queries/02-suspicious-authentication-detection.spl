@@ -1,0 +1,6 @@
+index=main host="soc-lab-sim" sourcetype=csv (event_id=4624 OR event_id=4625)
+| eval is_failure=if(tostring(event_id)="4625",1,0)
+| sort 0 _time
+| streamstats time_window=5m sum(is_failure) as failures_last_5m by account source_ip
+| where tostring(event_id)="4624" AND failures_last_5m>=3
+| table _time hostname account source_ip failures_last_5m details

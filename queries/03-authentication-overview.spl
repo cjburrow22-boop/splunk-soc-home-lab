@@ -1,0 +1,4 @@
+index=main host="soc-lab-sim" sourcetype=csv (event_id=4624 OR event_id=4625)
+| eval outcome=case(tostring(event_id)="4624","Successful",tostring(event_id)="4625","Failed")
+| stats count by outcome
+| sort outcome

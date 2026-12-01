@@ -1,0 +1,20 @@
+time_utc,source,hostname,event_id,account,source_ip,destination_ip,details
+2026-11-30T08:43:00Z,Windows Security,DC-01,4624,hr.chen,10.20.30.23,,Type=3;Status=Success
+2026-11-30T08:46:07Z,Windows Security,DC-01,4624,finance.lee,10.20.10.17,,Type=3;Status=Success
+2026-11-30T08:47:15Z,Windows Security,DC-01,4625,it.jones,10.20.40.11,,Type=3;Status=Bad password
+2026-11-30T08:47:38Z,Windows Security,DC-01,4624,it.jones,10.20.40.11,,Type=3;Status=Success
+2026-11-30T08:51:25Z,Windows Security,DC-01,4625,finance.lee,203.0.113.45,,Type=3;Status=Bad password
+2026-11-30T08:51:37Z,Windows Security,DC-01,4625,finance.lee,203.0.113.45,,Type=3;Status=Bad password
+2026-11-30T08:51:48Z,Windows Security,DC-01,4625,finance.lee,203.0.113.45,,Type=3;Status=Bad password
+2026-11-30T08:52:02Z,Windows Security,DC-01,4625,finance.lee,203.0.113.45,,Type=3;Status=Bad password
+2026-11-30T08:52:16Z,Windows Security,DC-01,4624,finance.lee,203.0.113.45,,Type=3;Status=Success
+2026-11-30T08:53:41Z,Windows Security,FILE-SRV-01,5145,finance.lee,203.0.113.45,,Share=Finance;File=2026_Payroll_Records.xlsx;Requested=ReadData;AuditResult=Success
+2026-11-30T08:53:55Z,Sysmon,FIN-WKS-07,1,finance.lee,,,Image=7z.exe;Action=Create archive;Input=2026_Payroll_Records.xlsx;Output=payroll_backup.7z
+2026-11-30T08:54:02Z,Sysmon,FIN-WKS-07,1,finance.lee,,,Image=powershell.exe;Action=Upload;ReferencedFile=payroll_backup.7z
+2026-11-30T08:54:19Z,Network flow,FIN-WKS-07,NETFLOW,finance.lee,10.20.10.17,198.51.100.77,Protocol=HTTPS;BytesOutMB=48.6;Process=powershell.exe;Allowed=true
+2026-11-30T08:57:14Z,Network flow,HR-WKS-03,NETFLOW,hr.chen,10.20.30.23,198.51.100.77,Protocol=HTTPS;BytesOutMB=1.2;Process=unknown;Allowed=true
+2026-11-30T09:01:12Z,Windows Security,FILE-SRV-01,4625,svc_backup,10.20.30.23,,Type=3;Status=Bad password
+2026-11-30T09:01:24Z,Windows Security,FILE-SRV-01,4624,svc_backup,10.20.30.23,,Type=3;Status=Success
+2026-11-30T09:01:24Z,Windows Security,FILE-SRV-01,4672,svc_backup,10.20.30.23,,Special privileges assigned;Not proof of escalation
+2026-11-30T09:04:10Z,Windows Security,DC-01,4624,hr.chen,10.20.30.23,,Type=3;Status=Success
+2026-11-30T09:07:24Z,Windows Security,DC-01,4624,it.jones,10.20.40.11,,Type=3;Status=Success
